@@ -1,0 +1,13 @@
+__pycache__
+.pytest_cache
+.venv
+venv
+uploads
+jobs.db
+*.pyc
+*.pyo
+*.pyd
+.git
+.gitignore
+README.md
+readme.md

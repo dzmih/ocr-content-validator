@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+uploads/
+jobs.db
+*.db-shm
+*.db-wal
+*.pyc
+*.pyo
+*.pyd
+test_imports.py

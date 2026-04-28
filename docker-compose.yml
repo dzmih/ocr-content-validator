@@ -1,0 +1,47 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+  app:
+    build: .
+    command: python app.py
+    environment:
+      DATA_DIR: /data
+      DB_PATH: /data/jobs.db
+      UPLOAD_FOLDER: /data/uploads
+      REDIS_URL: redis://redis:6379/0
+      RQ_QUEUE_NAME: validation
+      LOG_LEVEL: INFO
+      PROCESSING_TIMEOUT_SECONDS: 600
+      TESSERACT_CMD: /usr/bin/tesseract
+    depends_on:
+      - redis
+    ports:
+      - "5000:5000"
+    volumes:
+      - app-data:/data
+
+  worker:
+    build: .
+    command: python worker.py
+    environment:
+      DATA_DIR: /data
+      DB_PATH: /data/jobs.db
+      UPLOAD_FOLDER: /data/uploads
+      REDIS_URL: redis://redis:6379/0
+      RQ_QUEUE_NAME: validation
+      LOG_LEVEL: INFO
+      PROCESSING_TIMEOUT_SECONDS: 600
+      TESSERACT_CMD: /usr/bin/tesseract
+    depends_on:
+      - redis
+    volumes:
+      - app-data:/data
+
+volumes:
+  redis-data:
+  app-data:
